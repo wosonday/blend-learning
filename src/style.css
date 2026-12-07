@@ -1,0 +1,225 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0b1120;
+  color: #e2e8f0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+#viewport {
+  position: fixed;
+  inset: 0;
+}
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  padding: 14px;
+}
+
+.hud-card {
+  pointer-events: auto;
+  background: rgba(15, 23, 42, 0.84);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.card-title {
+  margin: 0 0 8px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+}
+
+.fatal-fallback {
+  margin: 24px;
+  padding: 16px;
+  border-radius: 8px;
+  background: #450a0a;
+  color: #fecdd3;
+  border: 1px solid #f43f5e;
+}
+
+.studio-panel {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  width: 295px;
+  max-height: calc(100vh - 28px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.studio-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.studio-section:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.studio-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.studio-btn {
+  flex: 1 1 auto;
+  cursor: pointer;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.studio-btn.is-active {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.22);
+  color: #e0f2fe;
+}
+
+.studio-btn-primary {
+  border-color: #14b8a6;
+  background: rgba(20, 184, 166, 0.22);
+  color: #ccfbf1;
+}
+
+.galaxy-hero-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+}
+
+.galaxy-hero-overlay[hidden] {
+  display: none;
+}
+
+.hero-identity-badge {
+  color: #eff6ff;
+  background: rgba(16, 43, 75, 0.86);
+  border: 1px solid rgba(203, 220, 245, 0.25);
+  border-radius: 30px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 18px;
+  font-size: 11px;
+}
+
+.hero-badge-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2563eb;
+  display: inline-block;
+}
+
+.hero-badge-divider {
+  width: 1px;
+  height: 11px;
+  background: rgba(203, 220, 245, 0.28);
+}
+
+.hero-pixel-heading {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  letter-spacing: -0.06em;
+  margin: 24px 0 18px;
+  font-size: clamp(36px, 5.4vw, 76px);
+  font-weight: 800;
+  line-height: 1.18;
+  color: #ffffff;
+  background: radial-gradient(circle, #ffffff 1.35px, transparent 1.65px) 0 0 / 4px 4px;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-pixel-subtitle {
+  color: #eff6ff;
+  max-width: 560px;
+  margin: 0 auto 24px;
+  font-size: 15px;
+  line-height: 1.75;
+  text-shadow: 0 2px 14px rgba(5, 11, 22, 0.85);
+}
+
+.hero-pixel-cta {
+  color: #1d4ed8;
+  background: #ffffff;
+  border-radius: 40px;
+  padding: 12px 22px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.galaxy-inspector {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  max-width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.inspector-summary {
+  margin: 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: #cbd5e1;
+}
+
+.studio-slider-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 8px;
+  font-size: 0.76rem;
+  color: #cbd5e1;
+}
+
+.studio-slider-row input {
+  grid-column: 1 / -1;
+}
+
+.studio-metric,
+.studio-stats {
+  margin: 0;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
